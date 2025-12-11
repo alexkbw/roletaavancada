@@ -1,1 +1,459 @@
+/**
+ * ====================================
+ * SISTEMA DE ANÁLISE DE ROLETA - CSS
+ * ====================================
+ * Estilo minimalista e funcional
+ */
 
+/* ====================================
+   VARIÁVEIS CSS
+   ==================================== */
+:root {
+    --primary: #00d4ff;
+    --bg: #111;
+    --surface: #222;
+    --text: #fff;
+    --border: rgba(255, 255, 255, 0.1);
+    --hot: #ef4444;
+    --cold: #06b6d4;
+    --warning: #f59e0b;
+    --success: #4ade80;
+}
+
+/* ====================================
+   RESET E BASE
+   ==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 1rem;
+    min-height: 100vh;
+}
+
+/* ====================================
+   CONTAINER PRINCIPAL
+   ==================================== */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ====================================
+   HEADER
+   ==================================== */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ====================================
+   PAINÉIS
+   ==================================== */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.warning-panel {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: var(--warning);
+}
+
+/* ====================================
+   CONTROLES
+   ==================================== */
+.controls {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ====================================
+   INPUTS
+   ==================================== */
+.input {
+    flex: 1;
+    min-width: 200px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    transition: all 0.2s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* ====================================
+   BOTÕES
+   ==================================== */
+.button {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-add {
+    background: var(--primary);
+    color: var(--bg);
+}
+
+.btn-add:hover {
+    background: #00b8e6;
+    transform: translateY(-1px);
+}
+
+.btn-undo {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-undo:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-clear {
+    background: var(--hot);
+    color: var(--text);
+}
+
+.btn-clear:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+/* ====================================
+   GRID DE ESTATÍSTICAS
+   ==================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--primary);
+}
+
+/* ====================================
+   TABELA
+   ==================================== */
+.table-container {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.table thead {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.table th {
+    color: var(--primary);
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.table tr:hover {
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.numero-cell {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ====================================
+   PREVISÕES
+   ==================================== */
+.previsao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.previsao-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.previsao-principal {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 212, 255, 0.05));
+    border-color: var(--primary);
+}
+
+.previsao-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.previsao-numero {
+    font-size: 3rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--primary);
+    margin: 0.5rem 0;
+}
+
+.previsao-valor {
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 0.5rem 0;
+}
+
+.previsao-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.aviso-previsao {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--warning);
+    border-radius: 6px;
+    color: var(--warning);
+    font-size: 0.85rem;
+}
+
+/* ====================================
+   CLASSES DE STATUS
+   ==================================== */
+.grupo-1 {
+    color: var(--primary);
+}
+
+.grupo-2 {
+    color: var(--success);
+}
+
+.grupo-3 {
+    color: var(--warning);
+}
+
+.status-vermelho {
+    color: var(--hot);
+    font-weight: 600;
+}
+
+.status-preto {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.status-verde {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.status-hot {
+    color: var(--hot);
+}
+
+/* ====================================
+   ESTADO VAZIO
+   ==================================== */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state p {
+    font-size: 0.95rem;
+}
+
+/* ====================================
+   RESPONSIVIDADE
+   ==================================== */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;
+    }
+
+    .input {
+        min-width: 100%;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .previsao-numero {
+        font-size: 2.5rem;
+    }
+
+    .table {
+        font-size: 0.8rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .previsao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ====================================
+   ANIMAÇÕES SUTIS
+   ==================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ====================================
+   SCROLLBAR CUSTOMIZADA
+   ==================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}

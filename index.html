@@ -1,1 +1,153 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Roleta com IA</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">🎰 Análise de Roleta com IA</h1>
+            <p class="subtitle">Sistema de reconhecimento de padrões com aprendizado por reforço</p>
+        </div>
+
+        <!-- Controles de Entrada -->
+        <div class="panel">
+            <h2 class="panel-title">Registrar Resultado</h2>
+            <div class="controls">
+                <input 
+                    type="number" 
+                    id="numeroInput" 
+                    class="input" 
+                    placeholder="Digite o número (0-36)" 
+                    min="0" 
+                    max="36"
+                >
+                <button id="btnAdd" class="button btn-add">Adicionar</button>
+                <button id="btnUndo" class="button btn-undo">Desfazer</button>
+                <button id="btnClear" class="button btn-clear">Limpar Tudo</button>
+            </div>
+        </div>
+
+        <!-- Status do Modelo -->
+        <div class="panel">
+            <h2 class="panel-title">Status do Modelo de IA</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Modelo</div>
+                    <div class="stat-value" id="modeloStatus">Não treinado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Acurácia</div>
+                    <div class="stat-value" id="acuracia">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Épocas</div>
+                    <div class="stat-value" id="epocas">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Amostras</div>
+                    <div class="stat-value" id="amostras">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previsões -->
+        <div class="panel">
+            <h2 class="panel-title">🎯 Previsões da IA</h2>
+            <div id="previsoesContainer">
+                <div class="empty-state">
+                    <p>Registre pelo menos 10 resultados para gerar previsões</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="panel">
+            <h2 class="panel-title">📊 Estatísticas Gerais</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total de Jogadas</div>
+                    <div class="stat-value" id="totalJogadas">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Vermelho</div>
+                    <div class="stat-value status-hot" id="totalVermelho">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Preto</div>
+                    <div class="stat-value" id="totalPreto">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Verde (0)</div>
+                    <div class="stat-value status-success" id="totalVerde">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Análise de Setores -->
+        <div class="panel">
+            <h2 class="panel-title">🎡 Análise por Setores</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Setor 1 (1-12)</div>
+                    <div class="stat-value grupo-1" id="setor1">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Setor 2 (13-24)</div>
+                    <div class="stat-value grupo-2" id="setor2">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Setor 3 (25-36)</div>
+                    <div class="stat-value grupo-3" id="setor3">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Histórico -->
+        <div class="panel">
+            <h2 class="panel-title">📋 Histórico de Resultados</h2>
+            <div class="table-container">
+                <table class="table" id="historicoTabela">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Número</th>
+                            <th>Cor</th>
+                            <th>Setor</th>
+                            <th>Par/Ímpar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historicoBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">Nenhum resultado registrado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="controls">
+            <button id="btnTreinar" class="button btn-add">🧠 Treinar Modelo</button>
+            <button id="btnExportar" class="button btn-undo">💾 Exportar Dados</button>
+        </div>
+
+        <!-- Aviso Legal -->
+        <div class="panel warning-panel">
+            <p style="text-align: center; color: var(--warning); font-size: 0.85rem;">
+                ⚠️ Este sistema usa IA para identificar padrões estatísticos. 
+                Não há garantia de acerto. Use apenas para fins educacionais e de entretenimento.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
